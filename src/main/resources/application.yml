@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:hr;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-me}
+    ttlMinutes: 240
+  ai:
+    huggingface:
+      token: ${HF_TOKEN:}
+      model: ${HF_MODEL:google/flan-t5-small}

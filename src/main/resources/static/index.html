@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Employee Profile</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card flex">
+      <div>
+        <div style="font-size:18px;font-weight:700">HR Employee Profile</div>
+        <div class="small">Single-page app (vanilla JS) served by Spring Boot</div>
+      </div>
+      <div class="flex">
+        <span id="who" class="badge"></span>
+        <button id="logoutBtn" class="secondary hidden">Logout</button>
+      </div>
+    </div>
+
+    <div id="loginView" class="card">
+      <h3>Login</h3>
+      <div class="row">
+        <div><label>Username</label><input id="username" placeholder="alice" /></div>
+        <div><label>Password</label><input id="password" type="password" placeholder="pass" /></div>
+      </div>
+      <div class="flex" style="margin-top:10px">
+        <div class="small">Try: manager / pass, alice / pass, bob / pass</div>
+        <button id="loginBtn">Login</button>
+      </div>
+      <div id="loginErr" class="small" style="color:#ff8a8a;margin-top:8px"></div>
+    </div>
+
+    <div id="appView" class="hidden">
+      <div class="row">
+        <div class="card">
+          <div class="flex">
+            <h3>Employee Directory</h3>
+            <button id="refreshBtn" class="secondary">Refresh</button>
+          </div>
+          <div id="employees"></div>
+        </div>
+
+        <div class="card">
+          <h3>Selected Profile</h3>
+          <div id="profile"></div>
+          <hr/>
+          <h3>Feedback</h3>
+          <div id="feedback"></div>
+          <hr/>
+          <h3>Absence (for logged-in employee)</h3>
+          <div id="absence"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
